@@ -10,3 +10,11 @@ jobs:
         with:
           persist-credentials: false
       - uses: merrrlock/demo-action@bc1e67a026a21ae2c559c3c3cfa94f92d6d111ea # v1
+        env:
+          DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
+      - name: Проверка наличия DEMO_SECRET
+        env:
+          DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
+        run: |
+          test -n "$DEMO_SECRET"
+          echo "DEMO_SECRET задан. Значение не выводится."
